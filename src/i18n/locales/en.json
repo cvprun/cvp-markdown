@@ -5,5 +5,112 @@
     "diagramError": "Diagram error: {{message}}",
     "missingPage": "Page \"{{title}}\" does not exist yet",
     "unsupportedDirective": "Unsupported embed: {{name}}"
+  },
+  "wikiSlides": {
+    "exit": "Exit presentation",
+    "prev": "Previous slide",
+    "next": "Next slide",
+    "counter": "{{current}} / {{total}}",
+    "fullscreen": "Fullscreen",
+    "exitFullscreen": "Exit fullscreen",
+    "exportPdf": "Export as PDF",
+    "empty": "No slides to show. Separate slides with '---'.",
+    "overview": "Slide overview",
+    "goToSlide": "Slide {{number}}",
+    "help": "Slide syntax",
+    "helpTitle": "Presentation syntax",
+    "helpIntro": "Separate slides with '---', and set layout and transition in the frontmatter at the top of each slide.",
+    "helpLayouts": "Layouts",
+    "helpTransitions": "Transitions",
+    "helpColumns": "In a two-cols slide, split the columns with '::right::'.",
+    "helpFit": "Overflowing content is scaled down automatically; disable it with 'fit: false'.",
+    "helpNotes": "A comment at the end of a slide (<!-- ... -->) becomes presenter notes and never appears on the slide.",
+    "tools": {
+      "arrow": "Arrow",
+      "eraser": "Eraser",
+      "highlighter": "Highlighter",
+      "laser": "Laser pointer",
+      "pen": "Pen"
+    },
+    "ink": {
+      "clearSlide": "Erase all ink on slide",
+      "color": "Ink color",
+      "colors": {
+        "black": "Black",
+        "blue": "Blue",
+        "green": "Green",
+        "orange": "Orange",
+        "pink": "Pink",
+        "purple": "Purple",
+        "red": "Red",
+        "teal": "Teal",
+        "white": "White",
+        "yellow": "Yellow"
+      },
+      "discard": "Discard",
+      "keep": "Keep",
+      "keepBody": "Keep them and they become part of the page, showing up the next time it is presented or printed.",
+      "keepTitle": "Keep your ink annotations?",
+      "redo": "Redo",
+      "saveFailed": "The ink could not be saved.",
+      "toggle": "Show ink markup",
+      "tooLarge": "There is too much ink to keep on this page. Erase some of it and try again.",
+      "undo": "Undo",
+      "width": "Ink thickness",
+      "widthMedium": "Medium",
+      "widthThick": "Thick",
+      "widthThin": "Thin"
+    },
+    "menu": {
+      "lastViewed": "Last viewed slide",
+      "more": "More options",
+      "pointerOptions": "Pointer options",
+      "screen": "Screen"
+    },
+    "presenter": {
+      "atEnd": "End of deck",
+      "clock": "Clock",
+      "elapsed": "Elapsed",
+      "next": "Next slide",
+      "noNotes": "No notes for this slide.",
+      "notes": "Presenter notes",
+      "open": "Presenter view",
+      "pause": "Pause",
+      "popupBlocked": "The browser blocked the presenter window. Allow pop-ups for this site and try again.",
+      "reset": "Reset",
+      "start": "Start",
+      "title": "Presenter view"
+    },
+    "screen": {
+      "black": "Black screen",
+      "cursor": "Arrow options",
+      "cursorAuto": "Automatic",
+      "cursorHidden": "Hidden",
+      "cursorVisible": "Visible",
+      "magnifier": "Zoom into slide",
+      "white": "White screen",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "zoomReset": "Reset zoom"
+    },
+    "shortcuts": {
+      "first": "First slide",
+      "goto": "Go to slide number",
+      "help": "Keyboard shortcuts",
+      "intro": "Keys available while presenting. Single letters are the primary shortcuts; the Ctrl combinations match PowerPoint where the browser allows them.",
+      "last": "Last slide",
+      "sectionInk": "Ink",
+      "sectionNavigation": "Navigation",
+      "sectionPresenter": "Presenter",
+      "sectionScreen": "Screen",
+      "sectionTools": "Pointer tools",
+      "title": "Presentation shortcuts"
+    },
+    "goto": {
+      "badge": "Go to {{number}}"
+    }
+  },
+  "common": {
+    "cancel": "Cancel"
   }
 }

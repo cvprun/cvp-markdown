@@ -1,8 +1,8 @@
 /*
- * 편집기의 화면 토큰(CSS 변수 · 다크 변형 · Tailwind 테마 · 유틸리티). Tailwind v4 의 원본 CSS 다.
- * Tailwind 를 쓰는 소비자는 자기 CSS 에서 `@import 'tailwindcss'` 다음에 이 파일을 가져오고 `@source` 로
- * 패키지를 더한다. Tailwind 를 쓰지 않는 소비자는 컴파일된 `style.css` 를 쓴다(README).
- * 값은 labeling.cvp.run 의 src/react-app/index.css 와 같다.
+ * 라이브러리의 화면 토큰(CSS 변수 · 다크 변형 · Tailwind 테마 · 유틸리티)과 발표 슬라이드 CSS. Tailwind v4 의
+ * 원본 CSS 다. Tailwind 를 쓰는 소비자는 자기 CSS 에서 `@import 'tailwindcss'` 다음에 이 파일을 가져오고
+ * `@source` 로 패키지를 더한다. Tailwind 를 쓰지 않는 소비자는 컴파일된 `style.css` 를 쓴다(docs/guides/api.md).
+ * 토큰 값은 cvp-labeling-timeseries 의 theme.css 와 같고, 슬라이드 CSS 는 office.cvp.run 의 것이다.
  */
 
 /*
@@ -484,5 +484,310 @@
   .table-stack tbody td[data-label]::before {
     content: attr(data-label) ' ';
     opacity: 0.7;
+  }
+}
+
+/*
+ * 발표 슬라이드(components/slides). office.cvp.run 의 src/react-app/index.css 에서 옮겼다.
+ * 960×540 캔버스 기준의 발표용 타이포 · 테마이고, MarkdownView 의 문서용 크기를 슬라이드용으로 키운다.
+ * 전환 층(`.slidetr-layer`)은 자리를 채우는 절대 배치라 빠지면 슬라이드가 높이 0 으로 접혀 보이지 않는다.
+ */
+.slide-content .wiki-markdown {
+  font-size: 1.5rem;
+  line-height: 1.55;
+}
+.slide-content h1 {
+  font-size: 3rem;
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.4em;
+  border: 0;
+  padding: 0;
+}
+.slide-content h2 {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.4em;
+  border: 0;
+  padding: 0;
+}
+.slide-content h3 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 0.2em 0 0.35em;
+}
+.slide-content h4 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+.slide-content p {
+  margin: 0.45em 0;
+}
+.slide-content ul,
+.slide-content ol {
+  margin: 0.4em 0;
+  padding-left: 1.3em;
+}
+.slide-content li + li {
+  margin-top: 0.3em;
+}
+.slide-content pre {
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.slide-content :not(pre) > code {
+  font-size: 0.95em;
+}
+.slide-content table {
+  font-size: 1.15rem;
+}
+.slide-content th,
+.slide-content td {
+  padding: 0.5rem 0.9rem;
+}
+.slide-content blockquote {
+  font-size: 1.5rem;
+}
+.slide-content img {
+  border-radius: 0.5rem;
+}
+
+/* cover/end 히어로 — 제목 강조 + 부제 muted */
+.slide-content--hero h1 {
+  font-size: 3.75rem;
+}
+.slide-content--hero h2 {
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.slide-content--hero p {
+  font-size: 1.6rem;
+  color: var(--muted-foreground);
+}
+
+/* quote — 큰 인용 */
+.slide-content--quote .wiki-markdown {
+  font-size: 2rem;
+  line-height: 1.4;
+}
+.slide-content--quote blockquote {
+  border: 0;
+  padding: 0;
+  color: var(--foreground);
+  font-style: italic;
+}
+
+/* 액센트 배경 (cover/section/end 기본값). primary 토큰 기반 은은한 그라디언트. */
+.slide-accent {
+  background:
+    radial-gradient(
+      130% 130% at 100% 0%,
+      color-mix(in oklab, var(--primary) 12%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      150deg,
+      color-mix(in oklab, var(--primary) 7%, var(--background)),
+      var(--background) 70%
+    );
+}
+.slide-accent-bar {
+  background: var(--primary);
+}
+
+/* --- 슬라이드 전환 애니메이션 (SlideTransition) --- */
+@keyframes slidetr-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes slidetr-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes slidetr-out-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes slidetr-out-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes slidetr-in-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes slidetr-in-down {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes slidetr-out-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes slidetr-out-down {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes slidetr-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slidetr-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes slidetr-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes slidetr-zoom-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+@keyframes slidetr-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.slidetr-layer {
+  position: absolute;
+  inset: 0;
+}
+.st-in-right,
+.st-in-left,
+.st-in-up,
+.st-in-down,
+.st-out-left,
+.st-out-right,
+.st-out-up,
+.st-out-down,
+.st-fade-in,
+.st-fade-out,
+.st-zoom-in,
+.st-zoom-out {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-fill-mode: both;
+}
+.st-in-right {
+  animation-name: slidetr-in-right;
+}
+.st-in-left {
+  animation-name: slidetr-in-left;
+}
+.st-in-up {
+  animation-name: slidetr-in-up;
+}
+.st-in-down {
+  animation-name: slidetr-in-down;
+}
+.st-out-left {
+  animation-name: slidetr-out-left;
+}
+.st-out-right {
+  animation-name: slidetr-out-right;
+}
+.st-out-up {
+  animation-name: slidetr-out-up;
+}
+.st-out-down {
+  animation-name: slidetr-out-down;
+}
+.st-fade-in {
+  animation-name: slidetr-fade-in;
+}
+.st-fade-out {
+  animation-name: slidetr-fade-out;
+}
+.st-zoom-in {
+  animation-name: slidetr-zoom-in;
+}
+.st-zoom-out {
+  animation-name: slidetr-zoom-out;
+}
+
+/* 슬라이드 진입 시 콘텐츠 미세 fade-up */
+.slidetr-content-motion .slide-content {
+  animation: slidetr-content-in 0.5s 0.06s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-in-right,
+  .st-in-left,
+  .st-in-up,
+  .st-in-down,
+  .st-out-left,
+  .st-out-right,
+  .st-out-up,
+  .st-out-down,
+  .st-fade-in,
+  .st-fade-out,
+  .st-zoom-in,
+  .st-zoom-out,
+  .slidetr-content-motion .slide-content {
+    animation: none !important;
   }
 }

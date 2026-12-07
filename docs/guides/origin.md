@@ -17,16 +17,22 @@
 
 office 의 경로는 `src/` 아래다.
 
-| office                                       | 이 저장소                       |
-| -------------------------------------------- | ------------------------------- |
-| `shared/wiki/markdown.ts`                    | `src/lib/markdown.ts`           |
-| `shared/wiki/links.ts`                       | `src/lib/links.ts`              |
-| `react-app/lib/markdown-highlight.ts`        | `src/lib/markdown-highlight.ts` |
-| `react-app/lib/mermaid-lite.ts`              | `src/lib/mermaid-lite.ts`       |
-| `react-app/lib/latex.ts`                     | `src/lib/latex.ts`              |
-| `react-app/lib/slide-ink.ts`                 | `src/lib/slide-ink.ts`          |
-| `shared/types/wiki.ts`(덱 · 슬라이드 · 잉크) | `src/types/slides.ts`           |
-| `react-app/constants/slideshow.ts`           | `src/constants/slideshow.ts`    |
+| office                                          | 이 저장소                                 |
+| ----------------------------------------------- | ----------------------------------------- |
+| `shared/wiki/markdown.ts`                       | `src/lib/markdown.ts`                     |
+| `shared/wiki/links.ts`                          | `src/lib/links.ts`                        |
+| `react-app/lib/markdown-highlight.ts`           | `src/lib/markdown-highlight.ts`           |
+| `react-app/lib/mermaid-lite.ts`                 | `src/lib/mermaid-lite.ts`                 |
+| `react-app/lib/latex.ts`                        | `src/lib/latex.ts`                        |
+| `react-app/lib/slide-ink.ts`                    | `src/lib/slide-ink.ts`                    |
+| `shared/types/wiki.ts`(덱 · 슬라이드 · 잉크)    | `src/types/slides.ts`                     |
+| `react-app/constants/slideshow.ts`              | `src/constants/slideshow.ts`              |
+| `react-app/components/wiki/MarkdownView.tsx` 등 | `src/components/` (`WikiBadge` → `Badge`) |
+| `react-app/components/wiki/slides/`             | `src/components/slides/`                  |
+| `react-app/hooks/useSlideInk.ts` 등 넷          | `src/hooks/`                              |
+| `react-app/components/ui/`(쓰는 것만)           | `src/ui/`                                 |
+| `react-app/lib/errors.ts`(`errorMessage`)       | `src/lib/errors.ts`                       |
+| `react-app/i18n/locales/*/common.json`(일부)    | `src/i18n/locales/{ko,en}.json`           |
 
 시험(`*.test.ts`)은 같은 폴더로 함께 옮겼다.
 
@@ -61,3 +67,10 @@ office 와 files 가 같고 chat 만 다르다(이 저장소는 office 판이다
 - `constants/slideshow.ts` 는 `slide-ink.ts` 가 캔버스 크기(`SLIDE_WIDTH` · `SLIDE_HEIGHT`)를 읽으므로 파서와 함께
   옮겼다. 시험은 문구에 기대므로 발표 화면과 함께 옮긴다.
 - 비공개 저장소의 문서 경로 · 결정 번호를 가리키는 주석을 지웠다.
+- 문구는 `useI18n` 대신 `useMarkdownI18n`(이름 공간 `cvpMarkdown`)으로 읽는다. 키 이름(`wikiView.*` ·
+  `wikiSlides.*` …)은 office 와 같다.
+- `MarkdownView` 에 `options?: MarkdownOptions` 를 더했다. 안에 있던 링크 판정은 `isSafeHref` 를 쓴다.
+- 발표자 보기의 벽시계는 office 의 `useFormatDateTime`(사용자 설정의 시간대 · 시간 형식) 대신 `SlideDeck` 의
+  `formatClock?` 으로 받는다. 기본값은 `src/lib/clock.ts` 의 `defaultFormatClock`(브라우저 언어의 시 · 분)이다.
+- `errorMessage` 에서 office 의 서버 오류(`ApiError`) 처리를 뺐다.
+- 슬라이드 CSS(office `index.css` 의 위키 발표 슬라이드 부분)는 `src/styles/theme.css` 끝에 붙였다.

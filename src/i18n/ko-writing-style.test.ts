@@ -57,8 +57,11 @@ const NUMERAL_UNIT = /\d(?:만|억|천)(?=[\s.,·?!]|$)/;
 
 /** 키 단위 예외 — 이유를 함께 적는다. */
 const ALLOWED: readonly {key: RegExp; pattern: RegExp; why: string}[] = [
-  {key: /^sampleUpload\.reportElapsed$/, pattern: /요$/, why: '소요(所要)'},
-  {key: /^annotate\.dimension\.gapHint$/, pattern: /띄/, why: '간격을 띄우다(표준어)'},
+  {
+    key: /^wikiSlides\.helpNotes$/,
+    pattern: /\.\.\./,
+    why: '주석 문법을 그대로 보인다(`<!-- ... -->`)',
+  },
 ];
 
 function leaves(node: unknown, prefix: string, out: [string, string][]) {
