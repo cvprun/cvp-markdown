@@ -11,6 +11,7 @@ import {useIsDark} from '~/chrome/theme';
 import TopBar from '~/chrome/TopBar';
 import {useFileDrop} from '~/chrome/useFileDrop';
 import {useLeaveGuard} from '~/chrome/useLeaveGuard';
+import {type DemoSampleSet, fetchSampleSet} from '~/intake/demo-samples';
 import {ACCEPT, ingestFiles, type IngestSummary} from '~/intake/ingest';
 import type {WorkspaceMode} from '~/screens/Workspace';
 import {
@@ -61,11 +62,20 @@ export default function App() {
 
   useLeaveGuard(hasUnsaved(state));
 
-  const onFiles = useCallback(
+  const ingest = useCallback(
     (files: File[]) =>
-      void ingestFiles(documentsStore, files).then(summary => announce(summary, t)),
+      ingestFiles(documentsStore, files).then(summary => announce(summary, t)),
     [t]
   );
+  const onFiles = useCallback((files: File[]) => void ingest(files), [ingest]);
+  const pickSample = (set: DemoSampleSet) =>
+    fetchSampleSet(set)
+      .then(ingest)
+      .catch(() => {
+        toast.error(
+          t('demoSamples.failed', {name: t(`demoSamples.sets.${set.id}.name`)})
+        );
+      });
   const {dragging} = useFileDrop(onFiles);
 
   const doc = state.documents.find(d => d.id === state.openId);
@@ -101,7 +111,7 @@ export default function App() {
             )}
           </Suspense>
         ) : (
-          <EmptyState onAddFiles={addFiles} />
+          <EmptyState onAddFiles={addFiles} onPickSample={pickSample} />
         )}
       </main>
       <input

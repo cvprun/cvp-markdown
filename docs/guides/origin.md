@@ -77,3 +77,16 @@ office 와 files 가 같고 chat 만 다르다(이 저장소는 office 판이다
 - 슬라이드 CSS(office `index.css` 의 위키 발표 슬라이드 부분)는 `src/styles/theme.css` 끝에 붙였다.
 - 블록 편집기의 삽입 종류(`WikiInsertKind`)에서 `'grid'` 와 슬래시 메뉴의 그리드 항목을 뺐다. host 는
   `extraSlashCommands` 로 자기 항목(office 의 그리드 임베드 등)을 더한다.
+
+## 옮기지 않은 것
+
+| office 의 것                                        | 까닭 · 대신                                                                         |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| 그리드 · 폼 임베드(`::grid` 렌더러 · 삽입 대화상자) | 서버 데이터에 기댄다. host 가 `directiveRenderers` · `extraSlashCommands` 로 붙인다 |
+| 위키 페이지 화면(읽기 · 편집 · 저장 충돌 · 권한)    | 앱의 일이다. 데모 앱(`demo/`)이 메모리로 같은 흐름을 보인다                         |
+| 사용자 설정의 시간 형식(`useFormatDateTime`)        | `SlideDeck` 의 `formatClock` 으로 받는다                                            |
+| 서버 오류 문구(`ApiError` · `apiErrors.*`)          | `errorMessage` 는 오류 값에서 글자만 건진다                                         |
+| 잉크 저장(`wiki_page_ink` 행)                       | `onSaveInk` 로 host 가 저장한다. 데모는 메모리에 둔다                               |
+
+데모 앱 · 견본 · E2E 는 이 저장소에서 새로 썼다. 뼈대(cvp-labeling-timeseries)의 데모 틀(위 띠 · 놓기 · 테마 ·
+떠나기 확인 · 견본 카드)을 고쳐 썼다.

@@ -9,7 +9,11 @@ export type {
   WikiDirectiveRenderer,
 } from '@/components/MarkdownView';
 export {default as CodeBlock} from '@/components/CodeBlock';
+export type {CodeBlockProps} from '@/components/CodeBlock';
 export {default as DiagramView} from '@/components/DiagramView';
+export type {DiagramViewProps} from '@/components/DiagramView';
 export {default as MathView} from '@/components/MathView';
+export type {MathViewProps} from '@/components/MathView';
 export {default as Badge} from '@/components/Badge';
+export type {BadgeProps} from '@/components/Badge';
 export {markdownI18n} from '@/i18n/resources';

@@ -64,5 +64,27 @@
   "common": {
     "cancel": "Cancel",
     "close": "Close"
+  },
+  "demoSamples": {
+    "title": "Try a sample",
+    "loading": "Loading…",
+    "size_one": "{{count}} document · {{size}}",
+    "size_other": "{{count}} documents · {{size}}",
+    "source": "Source · {{license}}",
+    "failed": "Could not load the sample “{{name}}”.",
+    "sets": {
+      "tour": {
+        "name": "Markdown tour",
+        "description": "Three documents joined by wiki links: the full syntax, math and diagrams, badges and directives. Comes with one image."
+      },
+      "deck": {
+        "name": "Slide deck",
+        "description": "A deck with front matter, layouts, two columns, transitions, math and speaker notes. Press Present."
+      },
+      "alice": {
+        "name": "Public domain text",
+        "description": "Chapter I of Alice's Adventures in Wonderland (Lewis Carroll, 1865). A long read with a table of contents."
+      }
+    }
   }
 }

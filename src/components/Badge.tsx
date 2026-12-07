@@ -20,18 +20,14 @@ function resolveBadgeColor(color: string): string {
   return BADGE_COLORS[normalized] ?? BADGE_COLORS.blue;
 }
 
-interface WikiBadgeProps {
+export interface BadgeProps {
   label?: string;
   message?: string;
   color?: string;
 }
 
 /** shields.io 스타일의 2단 상태 뱃지 — `:badge[label|message|color]` 렌더러 */
-export default function Badge({
-  label = '',
-  message = '',
-  color = 'blue',
-}: WikiBadgeProps) {
+export default function Badge({label = '', message = '', color = 'blue'}: BadgeProps) {
   return (
     <span className="inline-flex items-stretch overflow-hidden rounded align-middle font-sans text-[11px] font-medium leading-none">
       {label !== '' && (

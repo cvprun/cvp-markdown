@@ -64,5 +64,27 @@
   "common": {
     "cancel": "취소",
     "close": "닫기"
+  },
+  "demoSamples": {
+    "title": "견본으로 해 보기",
+    "loading": "받는 중…",
+    "size_one": "문서 {{count}}개 · {{size}}",
+    "size_other": "문서 {{count}}개 · {{size}}",
+    "source": "출처 · {{license}}",
+    "failed": "견본 ‘{{name}}’ 을 받지 못했습니다.",
+    "sets": {
+      "tour": {
+        "name": "문법 둘러보기",
+        "description": "위키링크로 이어진 문서 셋: 문법 전체 · 수식과 다이어그램 · 배지와 디렉티브. 그림 하나를 함께 받습니다."
+      },
+      "deck": {
+        "name": "슬라이드 덱",
+        "description": "앞머리 · 레이아웃 · 두 칼럼 · 전환 · 수식 · 발표자 노트를 담은 발표 덱. 발표를 눌러 보세요."
+      },
+      "alice": {
+        "name": "공개 도메인 글",
+        "description": "『이상한 나라의 앨리스』(루이스 캐럴, 1865) 1 장. 긴 글과 목차를 봅니다."
+      }
+    }
   }
 }

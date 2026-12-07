@@ -77,7 +77,7 @@ function renderNode(node: LatexNode, key: string): ReactNode {
   }
 }
 
-interface MathViewProps {
+export interface MathViewProps {
   /** LaTeX 수식 소스 */
   tex?: string;
   /** true 면 블록(가운데 정렬), false 면 인라인 */

@@ -23,6 +23,15 @@ async function open(page: Page, ...names: string[]) {
   await expect(page.getByRole('navigation', {name: '문서'})).toBeVisible();
 }
 
+test('shows the drop hint and the sample cards', async ({page}) => {
+  await page.goto('/');
+  await expect(page.getByText(/끌어다 놓으면/)).toBeVisible();
+  const samples = page.getByRole('region', {name: '견본으로 해 보기'});
+  await expect(samples.getByRole('button')).toHaveCount(3);
+  await expect(samples.getByRole('button', {name: /문법 둘러보기/})).toBeVisible();
+  await expect(samples.getByRole('link', {name: '출처 · Public domain'})).toBeVisible();
+});
+
 test('renders a dropped markdown file', async ({page}) => {
   await page.goto('/');
   // 창에 파일을 놓는다(앱은 window 의 drop 을 받는다).
@@ -46,8 +55,14 @@ test('renders a dropped markdown file', async ({page}) => {
 });
 
 test('follows wiki links and marks missing pages', async ({page}) => {
-  await open(page, 'Home.md', 'Guide.md');
+  await open(page, 'Home.md', 'Guide.md', 'dot.svg');
   const article = page.getByRole('article');
+  // 문서의 그림 주소(`images/dot.svg`)는 받은 그림을 파일 이름으로 찾는다.
+  const image = article.getByRole('img', {name: '파란 점'});
+  await expect(image).toHaveAttribute('src', /^blob:/);
+  await expect
+    .poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth))
+    .toBeGreaterThan(0);
   await expect(article.getByRole('button', {name: 'Missing Page'})).toHaveClass(
     /text-destructive/
   );
@@ -161,4 +176,29 @@ test('exports the edited document as markdown', async ({page}) => {
   expect(download.suggestedFilename()).toBe('Guide.md');
   const path = await download.path();
   expect(readFileSync(path, 'utf8')).toBe('# Guide\n\n내보낼 글.\n');
+});
+
+test('opens a sample set from the empty screen', async ({page}) => {
+  await page.goto('/');
+  await page
+    .getByRole('region', {name: '견본으로 해 보기'})
+    .getByRole('button', {name: /문법 둘러보기/})
+    .click();
+  const list = page.getByRole('navigation', {name: '문서'});
+  await expect(list.getByRole('button')).toHaveCount(3);
+  const article = page.getByRole('article');
+  await expect(
+    article.getByRole('heading', {name: 'Markdown Tour', level: 1})
+  ).toBeVisible();
+  await expect
+    .poll(() =>
+      article
+        .getByRole('img', {name: 'A small bar chart'})
+        .evaluate(el => (el as HTMLImageElement).naturalWidth)
+    )
+    .toBeGreaterThan(0);
+  await article.getByRole('button', {name: 'Math and Diagrams'}).first().click();
+  await expect(
+    article.getByRole('heading', {name: 'Math and Diagrams', level: 1})
+  ).toBeVisible();
 });

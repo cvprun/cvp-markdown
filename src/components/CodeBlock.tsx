@@ -19,7 +19,7 @@ const TOKEN_CLASSES: Record<TokenKind, string> = {
   plain: '',
 };
 
-interface CodeBlockProps {
+export interface CodeBlockProps {
   code?: string;
   lang?: string;
 }

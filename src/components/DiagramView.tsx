@@ -90,7 +90,7 @@ function renderShape(node: FlowNode, key: string): ReactNode {
   }
 }
 
-interface DiagramViewProps {
+export interface DiagramViewProps {
   /** Mermaid 서브셋 다이어그램 소스 (lib/mermaid-lite 참조) */
   source?: string;
 }
