@@ -1,0 +1,25 @@
+{
+  "app": {
+    "title": "Markdown",
+    "repository": "GitHub repository",
+    "home": "CVP home page"
+  },
+  "topbar": {
+    "addFiles": "Add files",
+    "language": "Language",
+    "theme": "Theme"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "empty": {
+    "hint": "Drop Markdown files here to read, edit and present them. Files never leave your browser.",
+    "formats": "Accepted: .md, .markdown and .txt, plus the images they use (PNG, JPEG, WebP, GIF, SVG). Folders work too.",
+    "memory": "Your work lives only in this tab's memory. Export before you reload or close it."
+  },
+  "drop": {
+    "overlay": "Drop to open the files"
+  }
+}
