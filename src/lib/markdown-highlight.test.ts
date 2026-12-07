@@ -58,20 +58,20 @@ describe('tokenizeCode', () => {
   it('keeps shell hostnames, uuids and flags plain', () => {
     expect(
       kindsOf(
-        'docker login 210.test.osom.run -u ac5f9d60-d4f8-4ad8-a192-c05f845ebb40',
+        'docker login 210.test.example.com -u 3f2a9c10-5b7e-4d21-9c8a-1e0f6d4b7a22',
         'bash'
       )
     ).toEqual([
       [
         'plain',
-        'docker login 210.test.osom.run -u ac5f9d60-d4f8-4ad8-a192-c05f845ebb40',
+        'docker login 210.test.example.com -u 3f2a9c10-5b7e-4d21-9c8a-1e0f6d4b7a22',
       ],
     ]);
   });
 
   it('highlights shell keywords only in command position', () => {
     const tokens = kindsOf(
-      'regctl registry set 210.test.osom.run --blob-max 94371840',
+      'regctl registry set 210.test.example.com --blob-max 94371840',
       'bash'
     );
     expect(tokens).not.toContainEqual(['keyword', 'set']);

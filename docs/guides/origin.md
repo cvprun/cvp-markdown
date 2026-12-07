@@ -68,6 +68,8 @@ office 와 files 가 같고 chat 만 다르다(이 저장소는 office 판이다
 - `constants/slideshow.ts` 는 `slide-ink.ts` 가 캔버스 크기(`SLIDE_WIDTH` · `SLIDE_HEIGHT`)를 읽으므로 파서와 함께
   옮겼다. 시험은 문구에 기대므로 발표 화면과 함께 옮긴다.
 - 비공개 저장소의 문서 경로 · 결정 번호를 가리키는 주석을 지웠다.
+- `markdown-highlight.test.ts` 의 셸 줄 시험 자료에서 호스트 이름을 예약 도메인(`example.com`)으로, UUID 를 지어낸
+  값으로 바꿨다. 숫자로 시작하는 호스트 · UUID 라는 꼴은 같다.
 - 문구는 `useI18n` 대신 `useMarkdownI18n`(이름 공간 `cvpMarkdown`)으로 읽는다. 키 이름(`wikiView.*` ·
   `wikiSlides.*` …)은 office 와 같다.
 - `MarkdownView` 에 `options?: MarkdownOptions` 를 더했다. 안에 있던 링크 판정은 `isSafeHref` 를 쓴다.
