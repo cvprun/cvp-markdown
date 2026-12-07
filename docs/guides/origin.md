@@ -17,22 +17,23 @@
 
 office 의 경로는 `src/` 아래다.
 
-| office                                          | 이 저장소                                 |
-| ----------------------------------------------- | ----------------------------------------- |
-| `shared/wiki/markdown.ts`                       | `src/lib/markdown.ts`                     |
-| `shared/wiki/links.ts`                          | `src/lib/links.ts`                        |
-| `react-app/lib/markdown-highlight.ts`           | `src/lib/markdown-highlight.ts`           |
-| `react-app/lib/mermaid-lite.ts`                 | `src/lib/mermaid-lite.ts`                 |
-| `react-app/lib/latex.ts`                        | `src/lib/latex.ts`                        |
-| `react-app/lib/slide-ink.ts`                    | `src/lib/slide-ink.ts`                    |
-| `shared/types/wiki.ts`(덱 · 슬라이드 · 잉크)    | `src/types/slides.ts`                     |
-| `react-app/constants/slideshow.ts`              | `src/constants/slideshow.ts`              |
-| `react-app/components/wiki/MarkdownView.tsx` 등 | `src/components/` (`WikiBadge` → `Badge`) |
-| `react-app/components/wiki/slides/`             | `src/components/slides/`                  |
-| `react-app/hooks/useSlideInk.ts` 등 넷          | `src/hooks/`                              |
-| `react-app/components/ui/`(쓰는 것만)           | `src/ui/`                                 |
-| `react-app/lib/errors.ts`(`errorMessage`)       | `src/lib/errors.ts`                       |
-| `react-app/i18n/locales/*/common.json`(일부)    | `src/i18n/locales/{ko,en}.json`           |
+| office                                                            | 이 저장소                                      |
+| ----------------------------------------------------------------- | ---------------------------------------------- |
+| `shared/wiki/markdown.ts`                                         | `src/lib/markdown.ts`                          |
+| `shared/wiki/links.ts`                                            | `src/lib/links.ts`                             |
+| `react-app/lib/markdown-highlight.ts`                             | `src/lib/markdown-highlight.ts`                |
+| `react-app/lib/mermaid-lite.ts`                                   | `src/lib/mermaid-lite.ts`                      |
+| `react-app/lib/latex.ts`                                          | `src/lib/latex.ts`                             |
+| `react-app/lib/slide-ink.ts`                                      | `src/lib/slide-ink.ts`                         |
+| `shared/types/wiki.ts`(덱 · 슬라이드 · 잉크)                      | `src/types/slides.ts`                          |
+| `react-app/constants/slideshow.ts`                                | `src/constants/slideshow.ts`                   |
+| `react-app/components/wiki/MarkdownView.tsx` 등                   | `src/components/` (`WikiBadge` → `Badge`)      |
+| `react-app/components/wiki/slides/`                               | `src/components/slides/`                       |
+| `react-app/components/wiki/Wiki*Editor.tsx` · `*EditorDialog.tsx` | `src/components/editor/` (`Wiki` → `Markdown`) |
+| `react-app/hooks/useSlideInk.ts` 등 넷                            | `src/hooks/`                                   |
+| `react-app/components/ui/`(쓰는 것만)                             | `src/ui/`                                      |
+| `react-app/lib/errors.ts`(`errorMessage`)                         | `src/lib/errors.ts`                            |
+| `react-app/i18n/locales/*/common.json`(일부)                      | `src/i18n/locales/{ko,en}.json`                |
 
 시험(`*.test.ts`)은 같은 폴더로 함께 옮겼다.
 
@@ -74,3 +75,5 @@ office 와 files 가 같고 chat 만 다르다(이 저장소는 office 판이다
   `formatClock?` 으로 받는다. 기본값은 `src/lib/clock.ts` 의 `defaultFormatClock`(브라우저 언어의 시 · 분)이다.
 - `errorMessage` 에서 office 의 서버 오류(`ApiError`) 처리를 뺐다.
 - 슬라이드 CSS(office `index.css` 의 위키 발표 슬라이드 부분)는 `src/styles/theme.css` 끝에 붙였다.
+- 블록 편집기의 삽입 종류(`WikiInsertKind`)에서 `'grid'` 와 슬래시 메뉴의 그리드 항목을 뺐다. host 는
+  `extraSlashCommands` 로 자기 항목(office 의 그리드 임베드 등)을 더한다.

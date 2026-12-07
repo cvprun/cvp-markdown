@@ -112,5 +112,59 @@
   },
   "common": {
     "cancel": "Cancel"
+  },
+  "wikiEditor": {
+    "addBlock": "Add block",
+    "blockPlaceholder": "Type '/' for commands, or write Markdown...",
+    "deleteBlock": "Delete block",
+    "editBlock": "Edit block",
+    "insertBadge": "Badge",
+    "insertCode": "Code block",
+    "insertDiagram": "Diagram",
+    "insertDivider": "Divider",
+    "insertHeading1": "Heading 1",
+    "insertHeading2": "Heading 2",
+    "insertHeading3": "Heading 3",
+    "insertList": "Bullet list",
+    "insertMath": "Equation",
+    "insertQuote": "Quote",
+    "insertTable": "Table",
+    "insertTodo": "To-do list",
+    "moveDown": "Move down",
+    "moveUp": "Move up",
+    "placeholder": "Write Markdown here..."
+  },
+  "badgeEditor": {
+    "cancel": "Cancel",
+    "colorLabel": "Color",
+    "description": "Compose a status badge to embed in the page.",
+    "insert": "Insert",
+    "labelLabel": "Label",
+    "labelPlaceholder": "Label",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Message",
+    "preview": "Preview",
+    "title": "Badge Editor"
+  },
+  "mathEditor": {
+    "cancel": "Cancel",
+    "description": "Write LaTeX and preview the rendered equation.",
+    "displayMode": "Block equation",
+    "inputLabel": "LaTeX",
+    "insert": "Insert",
+    "palette": "Symbols",
+    "preview": "Preview",
+    "title": "Equation Editor"
+  },
+  "diagramEditor": {
+    "cancel": "Cancel",
+    "description": "Write Mermaid-style code and preview the diagram.",
+    "inputLabel": "Source",
+    "insert": "Insert",
+    "preview": "Preview",
+    "templateFlowchart": "Flowchart",
+    "templates": "Templates",
+    "templateSequence": "Sequence",
+    "title": "Diagram Editor"
   }
 }
