@@ -1,0 +1,9 @@
+{
+  "wikiView": {
+    "copied": "복사됨",
+    "copy": "복사",
+    "diagramError": "다이어그램 오류: {{message}}",
+    "missingPage": "\"{{title}}\" 페이지가 아직 없습니다.",
+    "unsupportedDirective": "지원하지 않는 임베드: {{name}}"
+  }
+}

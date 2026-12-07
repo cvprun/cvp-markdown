@@ -1,0 +1,9 @@
+{
+  "wikiView": {
+    "copied": "Copied",
+    "copy": "Copy",
+    "diagramError": "Diagram error: {{message}}",
+    "missingPage": "Page \"{{title}}\" does not exist yet",
+    "unsupportedDirective": "Unsupported embed: {{name}}"
+  }
+}

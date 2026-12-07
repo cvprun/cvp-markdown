@@ -4,11 +4,19 @@ import i18n from 'i18next';
 import {initReactI18next} from 'react-i18next';
 import {afterEach} from 'vitest';
 
+import {markdownI18n} from '@/i18n/resources';
+
 // 라이브러리 시험의 준비. 브라우저 대역은 cvp-labeling-timeseries 의 것과 같다.
 
-// 문구 묶음(`markdownI18n`)은 Phase 3 에서 등록한다.
+// 문구 묶음(`markdownI18n`)을 한국어로 등록한다. 옮겨 온 시험은 한국어 문구로 요소를 찾는다(office.cvp.run 의
+// 시험 준비와 같다). 문구 훅을 대역으로 바꾼 시험은 키(`wikiView.copy`)로 찾는다.
 void i18n.use(initReactI18next).init({
-  resources: {},
+  resources: {
+    ko: {[markdownI18n.ns]: markdownI18n.resources.ko},
+    en: {[markdownI18n.ns]: markdownI18n.resources.en},
+  },
+  ns: [markdownI18n.ns],
+  defaultNS: markdownI18n.ns,
   lng: 'ko',
   fallbackLng: false,
   interpolation: {escapeValue: false},
