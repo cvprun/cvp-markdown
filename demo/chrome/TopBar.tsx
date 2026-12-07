@@ -1,4 +1,4 @@
-import {FilePlus} from 'lucide-react';
+import {Download, FilePlus, Trash2} from 'lucide-react';
 import {useTranslation} from 'react-i18next';
 
 import CvpLogo from '~/chrome/CvpLogo';
@@ -14,11 +14,20 @@ export const REPOSITORY_URL = 'https://github.com/cvprun/cvp-markdown';
 export const HOME_URL = 'https://www.cvp.run';
 
 export interface TopBarProps {
+  /** 문서가 있는가. 없으면 내보내기 · 모두 지우기를 감춘다. */
+  hasDocuments: boolean;
   onAddFiles: () => void;
+  onExport: () => void;
+  onClearAll: () => void;
 }
 
-/** 위 띠: CVP 로고(홈페이지) · 앱 이름 · 파일 추가 · 언어 · 테마 · 저장소. */
-export default function TopBar({onAddFiles}: TopBarProps) {
+/** 위 띠: CVP 로고(홈페이지) · 앱 이름 · 파일 추가 · 내보내기 · 모두 지우기 · 언어 · 테마 · 저장소. */
+export default function TopBar({
+  hasDocuments,
+  onAddFiles,
+  onExport,
+  onClearAll,
+}: TopBarProps) {
   const {t} = useTranslation();
 
   return (
@@ -37,6 +46,18 @@ export default function TopBar({onAddFiles}: TopBarProps) {
         <FilePlus />
         {t('topbar.addFiles')}
       </Button>
+      {hasDocuments && (
+        <>
+          <Button variant="outline" size="sm" onClick={onExport}>
+            <Download />
+            {t('topbar.export')}
+          </Button>
+          <Button variant="ghost" size="sm" onClick={onClearAll}>
+            <Trash2 />
+            {t('topbar.clearAll')}
+          </Button>
+        </>
+      )}
       <div className="ml-auto flex items-center gap-2">
         <LanguageSwitcher />
         <ThemeSwitcher />

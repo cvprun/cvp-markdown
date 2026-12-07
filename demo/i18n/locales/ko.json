@@ -7,7 +7,9 @@
   "topbar": {
     "addFiles": "파일 추가",
     "language": "언어",
-    "theme": "테마"
+    "theme": "테마",
+    "export": "내보내기",
+    "clearAll": "모두 지우기"
   },
   "theme": {
     "light": "밝게",
@@ -21,5 +23,46 @@
   },
   "drop": {
     "overlay": "놓으면 파일을 엽니다"
+  },
+  "intake": {
+    "added_one": "문서 {{count}}개를 열었습니다.",
+    "added_other": "문서 {{count}}개를 열었습니다.",
+    "images_one": "그림 {{count}}개를 받았습니다.",
+    "images_other": "그림 {{count}}개를 받았습니다.",
+    "duplicates_one": "같은 이름이 있어 {{count}}개를 건너뛰었습니다: {{files}}",
+    "duplicates_other": "같은 이름이 있어 {{count}}개를 건너뛰었습니다: {{files}}",
+    "skipped_one": "모르는 형식이라 {{count}}개를 열지 않았습니다: {{files}}",
+    "skipped_other": "모르는 형식이라 {{count}}개를 열지 않았습니다: {{files}}",
+    "nothing": "열 수 있는 파일이 없습니다."
+  },
+  "export": {
+    "done": "{{file}} 을 내려받았습니다."
+  },
+  "clear": {
+    "title": "모두 지우시겠습니까?",
+    "description": "문서 · 그림 · 발표 잉크를 모두 지웁니다. 내보내지 않은 작업은 되돌릴 수 없습니다.",
+    "confirm": "모두 지우기"
+  },
+  "missing": {
+    "title": "‘{{title}}’ 문서가 없습니다",
+    "description": "이 제목으로 새 문서를 만들어 엽니다. 새 문서는 내보내기 전까지 이 탭에만 있습니다.",
+    "create": "새 문서 만들기"
+  },
+  "workspace": {
+    "documents": "문서",
+    "unsaved": "내보내지 않은 변경",
+    "toc": "목차",
+    "preview": "미리보기",
+    "present": "발표",
+    "mode": {
+      "label": "보기 방식",
+      "view": "보기",
+      "visual": "비주얼 편집",
+      "source": "원문 편집"
+    }
+  },
+  "common": {
+    "cancel": "취소",
+    "close": "닫기"
   }
 }

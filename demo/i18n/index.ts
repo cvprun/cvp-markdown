@@ -2,10 +2,12 @@ import i18n from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import {initReactI18next} from 'react-i18next';
 
+import {markdownI18n} from '@cvprun/markdown/react';
+
 import en from '~/i18n/locales/en.json';
 import ko from '~/i18n/locales/ko.json';
 
-/** 데모 앱의 문구 네임스페이스. 라이브러리의 문구는 라이브러리 묶음이 따로 가진다. */
+/** 데모 앱의 문구 네임스페이스. 라이브러리의 문구는 라이브러리 묶음(`markdownI18n`)이 따로 가진다. */
 export const DEMO_NS = 'demo';
 
 export const SUPPORTED_LANGUAGES = ['ko', 'en'] as const;
@@ -20,10 +22,10 @@ void i18n
   .use(initReactI18next)
   .init({
     resources: {
-      ko: {[DEMO_NS]: ko},
-      en: {[DEMO_NS]: en},
+      ko: {[DEMO_NS]: ko, [markdownI18n.ns]: markdownI18n.resources.ko},
+      en: {[DEMO_NS]: en, [markdownI18n.ns]: markdownI18n.resources.en},
     },
-    ns: [DEMO_NS],
+    ns: [DEMO_NS, markdownI18n.ns],
     defaultNS: DEMO_NS,
     fallbackLng: 'en',
     supportedLngs: [...SUPPORTED_LANGUAGES],

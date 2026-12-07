@@ -7,7 +7,9 @@
   "topbar": {
     "addFiles": "Add files",
     "language": "Language",
-    "theme": "Theme"
+    "theme": "Theme",
+    "export": "Export",
+    "clearAll": "Clear all"
   },
   "theme": {
     "light": "Light",
@@ -21,5 +23,46 @@
   },
   "drop": {
     "overlay": "Drop to open the files"
+  },
+  "intake": {
+    "added_one": "Opened {{count}} document.",
+    "added_other": "Opened {{count}} documents.",
+    "images_one": "Received {{count}} image.",
+    "images_other": "Received {{count}} images.",
+    "duplicates_one": "Skipped {{count}} file with a name already open: {{files}}",
+    "duplicates_other": "Skipped {{count}} files with names already open: {{files}}",
+    "skipped_one": "Did not open {{count}} file of an unknown format: {{files}}",
+    "skipped_other": "Did not open {{count}} files of an unknown format: {{files}}",
+    "nothing": "No files to open."
+  },
+  "export": {
+    "done": "Downloaded {{file}}."
+  },
+  "clear": {
+    "title": "Clear everything?",
+    "description": "Removes all documents, images and presentation ink. Work you have not exported cannot be recovered.",
+    "confirm": "Clear all"
+  },
+  "missing": {
+    "title": "No document named “{{title}}”",
+    "description": "Creates and opens a new document with this title. It stays in this tab until you export it.",
+    "create": "Create document"
+  },
+  "workspace": {
+    "documents": "Documents",
+    "unsaved": "Unexported changes",
+    "toc": "Contents",
+    "preview": "Preview",
+    "present": "Present",
+    "mode": {
+      "label": "View mode",
+      "view": "View",
+      "visual": "Visual editor",
+      "source": "Source editor"
+    }
+  },
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close"
   }
 }
