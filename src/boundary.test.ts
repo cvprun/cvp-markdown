@@ -74,8 +74,9 @@ interface ImportSpecifier {
 }
 
 const SPECIFIER_PATTERNS: readonly RegExp[] = [
-  /\bfrom\s*['"]([^'"]+)['"]/g,
-  /\bimport\s*['"]([^'"]+)['"]/g,
+  // 따옴표 바로 뒤의 `from` · `import`(낱말 목록의 `'from', '…'`)는 가져오기가 아니다.
+  /(?<![\w$.'"`])from\s*['"]([^'"\s]+)['"]/g,
+  /(?<![\w$.'"`])import\s*['"]([^'"\s]+)['"]/g,
   /\bimport\s*\(\s*['"`]([^'"`]+)['"`]/g,
   /\bnew\s+URL\s*\(\s*['"`]([^'"`]+)['"`]/g,
   /\bvi\s*\.\s*(?:mock|doMock|unmock|importActual|importMock)\s*\(\s*['"`]([^'"`]+)['"`]/g,
@@ -158,6 +159,7 @@ describe('importSpecifiers', () => {
       "vi.mock('@/hooks/e', () => ({}));",
       "const f = await vi.importActual('@/lib/f');",
       "export {g} from './g';",
+      "const keywords = ['import', 'from', 'export'];",
     ].join('\n');
     expect(importSpecifiers(source)).toEqual([
       {path: '@/lib/a', line: 1},
