@@ -12,10 +12,10 @@ cvp-markdown: 마크다운 엔진 npm 라이브러리(`@cvprun/markdown`, `src/`
 
 ## 두 결과물
 
-| 결과물     | 명령                | 폴더        | 쓰는 곳                                                              |
-| ---------- | ------------------- | ----------- | -------------------------------------------------------------------- |
-| 데모 앱    | `npm run build`     | `dist/`     | Cloudflare Pages(`React (Vite)` 프리셋)                              |
-| 라이브러리 | `npm run build:lib` | `dist-lib/` | npm(`v*` 태그 → `.github/workflows/publish.yml`, Trusted Publishing) |
+| 결과물     | 명령                | 폴더        | 쓰는 곳                                                                      |
+| ---------- | ------------------- | ----------- | ---------------------------------------------------------------------------- |
+| 데모 앱    | `npm run build`     | `dist/`     | Cloudflare Pages(`React (Vite)` 프리셋)                                      |
+| 라이브러리 | `npm run build:lib` | `dist-lib/` | npm(버전 태그 `0.1.0` → `.github/workflows/publish.yml`, Trusted Publishing) |
 
 ## 경계
 
