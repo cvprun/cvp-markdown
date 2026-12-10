@@ -40,6 +40,9 @@
 "모두 지우기" 가 보인다. 오른쪽의 언어 · 테마는 아이콘만 보이는 선택 상자(Radix Select)이고 저장소 링크는 GitHub
 마크다(Octicons, MIT, `demo/chrome/Switchers.tsx`).
 
+탭 아이콘(`public/favicon.svg`)은 app.cvp.run 의 `favicon.svg` 에 이 라이브러리의 배지(회색 바탕의 Markdown 표시)를
+얹은 것이다. 배지의 색과 그림은 `cvp-*` 라이브러리마다 달라 데모를 여럿 열어도 탭에서 구분된다.
+
 ## 견본
 
 문서가 없으면 빈 화면이 "견본으로 해 보기" 카드를 보인다. 카드를 고르면 `public/samples/` 의 파일을 같은 출처에서
