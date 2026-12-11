@@ -1,6 +1,6 @@
 {
   "name": "@cvprun/markdown",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Markdown parser, React renderer, slide deck and editor, with a server-less demo app.",
   "license": "MIT",
   "author": "cvprun",
