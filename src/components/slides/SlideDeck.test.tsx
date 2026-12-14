@@ -1,6 +1,6 @@
 import {act, fireEvent, render, screen, waitFor, within} from '@testing-library/react';
 import {toast} from 'sonner';
-import {afterEach, beforeAll, describe, expect, it, vi} from 'vitest';
+import {afterEach, beforeAll, beforeEach, describe, expect, it, vi} from 'vitest';
 
 import SlideDeck from '@/components/slides/SlideDeck';
 import {GOTO_BUFFER_MS, SLIDE_HEIGHT, SLIDE_WIDTH} from '@/constants/slideshow';
@@ -870,5 +870,47 @@ describe('SlideDeck keeping ink', () => {
 
     fireEvent.keyDown(window, {key: 'Escape'});
     expect(onClose).toHaveBeenCalledOnce();
+  });
+});
+
+// 컨텍스트 메뉴 항목이 대화상자를 열면 메뉴가 닫히기 전에 대화상자가 먼저 열린다. Radix 는 열린 층을 한 목록으로
+// 세어 마지막 층이 닫힐 때 body 의 pointer-events 를 되돌린다. 메뉴와 대화상자가 그 목록을 따로 가지면
+// (dismissable-layer 가 두 벌 설치되면) 대화상자가 닫히며 `none` 을 남기고, 페이지 전체가 눌리지 않는다
+// (src/dependencies.test.ts).
+describe('SlideDeck dialogs opened from the context menu', () => {
+  // 앞 시험이 남긴 값이 다음 시험의 "원래 값" 이 되지 않게 한다.
+  beforeEach(() => {
+    document.body.style.pointerEvents = '';
+  });
+
+  async function chooseFromContextMenu(name: RegExp) {
+    fireEvent.contextMenu(screen.getByRole('main'));
+    fireEvent.click(await screen.findByRole('menuitem', {name}));
+  }
+
+  it('leaves the page clickable after the shortcut table closes', async () => {
+    render(<SlideDeck markdown={DECK} />);
+
+    await chooseFromContextMenu(/wikiSlides.shortcuts.help/);
+    const table = await screen.findByRole('dialog');
+    fireEvent.click(within(table).getByRole('button', {name: 'Close'}));
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(document.body.style.pointerEvents).not.toBe('none');
+  });
+
+  it('leaves the page clickable after the keep-ink question is cancelled', async () => {
+    render(<SlideDeck markdown={DECK} onSaveInk={vi.fn()} onClose={vi.fn()} />);
+    fireEvent.keyDown(window, {key: 'p'});
+    drawLine([100, 100], [300, 100]);
+
+    await chooseFromContextMenu(/wikiSlides.exit/);
+    const question = await screen.findByRole('alertdialog');
+    fireEvent.click(within(question).getByRole('button', {name: 'common.cancel'}));
+
+    await waitFor(() =>
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    );
+    expect(document.body.style.pointerEvents).not.toBe('none');
   });
 });

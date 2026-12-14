@@ -144,6 +144,68 @@ test('presents, keeps ink and shows it again', async ({page}) => {
   ).toHaveCount(1);
 });
 
+test('keeps the deck clickable after a context menu dialog closes', async ({page}) => {
+  await open(page, 'Deck.md');
+  await page.getByRole('button', {name: '발표'}).click();
+  await expect(deck(page).getByRole('heading', {name: '첫 장'})).toBeVisible();
+  const stage = deck(page).locator('main');
+
+  // 메뉴 항목이 대화상자를 연다. 대화상자를 닫은 뒤 body 에 pointer-events: none 이 남으면 다음 클릭이 닿지
+  // 않는다(src/dependencies.test.ts).
+  await stage.click({button: 'right', position: {x: 60, y: 60}});
+  await page.getByRole('menuitem', {name: /키보드 단축키/}).click();
+  const help = page.getByRole('dialog', {name: '발표 단축키'});
+  await help.getByRole('button', {name: 'Close'}).click();
+  await expect(help).toBeHidden();
+  await stage.click({position: {x: 60, y: 60}, timeout: 5_000});
+  await expect(deck(page).getByRole('heading', {name: '둘째 장'})).toBeVisible();
+
+  await page.keyboard.press('p');
+  const layer = page.getByTestId('slide-ink-layer').first();
+  const box = await layer.boundingBox();
+  if (!box) {
+    throw new Error('잉크 층이 보이지 않는다');
+  }
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.5);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.5, {steps: 10});
+  await page.mouse.up();
+  await expect(layer.locator('path:not([data-testid])')).toHaveCount(1);
+
+  await stage.click({button: 'right', position: {x: 60, y: 60}});
+  await page.getByRole('menuitem', {name: /발표 종료/}).click();
+  const keep = page.getByRole('alertdialog');
+  await keep.getByRole('button', {name: '취소'}).click();
+  await expect(keep).toBeHidden();
+  await page.getByRole('button', {name: '발표 종료'}).click({timeout: 5_000});
+  await keep.getByRole('button', {name: '버리기'}).click();
+  await expect(deck(page)).toBeHidden();
+});
+
+test('closes only the color list when Escape is pressed in the badge dialog', async ({
+  page,
+}) => {
+  await open(page, 'Guide.md');
+  await page.getByRole('button', {name: '비주얼 편집'}).click();
+  await page.getByPlaceholder(/명령을 열거나/).fill('/뱃지');
+  await page.getByRole('button', {name: '뱃지', exact: true}).click();
+  const dialog = page.getByRole('dialog', {name: '뱃지 편집기'});
+  await dialog.getByLabel('메시지').fill('passing');
+
+  // 대화상자 안에서 연 선택 목록은 대화상자 위의 층이다. Escape 는 맨 위 층만 닫는다
+  // (src/dependencies.test.ts).
+  await dialog.getByRole('combobox').click();
+  await expect(page.getByRole('listbox')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('listbox')).toBeHidden();
+  await expect(dialog).toHaveAttribute('data-state', 'open');
+
+  await dialog.getByRole('button', {name: '삽입'}).click();
+  await expect(dialog).toBeHidden();
+  await page.getByRole('button', {name: '원문 편집'}).click({timeout: 5_000});
+  await expect(page.locator('textarea')).toHaveValue(/:badge\[\|passing\|blue\]/);
+});
+
 test('opens the presenter view in a new window', async ({page}) => {
   await open(page, 'Deck.md');
   await page.getByRole('button', {name: '발표'}).click();
