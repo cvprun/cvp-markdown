@@ -155,7 +155,7 @@ test('keeps the deck clickable after a context menu dialog closes', async ({page
   await stage.click({button: 'right', position: {x: 60, y: 60}});
   await page.getByRole('menuitem', {name: /키보드 단축키/}).click();
   const help = page.getByRole('dialog', {name: '발표 단축키'});
-  await help.getByRole('button', {name: 'Close'}).click();
+  await help.getByRole('button', {name: '닫기'}).click();
   await expect(help).toBeHidden();
   await stage.click({position: {x: 60, y: 60}, timeout: 5_000});
   await expect(deck(page).getByRole('heading', {name: '둘째 장'})).toBeVisible();

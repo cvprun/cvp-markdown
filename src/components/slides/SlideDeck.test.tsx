@@ -893,7 +893,7 @@ describe('SlideDeck dialogs opened from the context menu', () => {
 
     await chooseFromContextMenu(/wikiSlides.shortcuts.help/);
     const table = await screen.findByRole('dialog');
-    fireEvent.click(within(table).getByRole('button', {name: 'Close'}));
+    fireEvent.click(within(table).getByRole('button', {name: 'common.close'}));
 
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     expect(document.body.style.pointerEvents).not.toBe('none');
