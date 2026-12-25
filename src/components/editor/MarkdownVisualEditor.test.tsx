@@ -22,6 +22,16 @@ describe('MarkdownVisualEditor', () => {
     );
   });
 
+  it('puts the caret at the end of the block so typing continues the text', () => {
+    render(<MarkdownVisualEditor value="Body text" />);
+    fireEvent.click(screen.getByText('Body text'));
+    const textarea = screen.getByRole<HTMLTextAreaElement>('textbox', {
+      name: 'wikiEditor.editBlock',
+    });
+    expect(textarea).toHaveFocus();
+    expect(textarea.selectionStart).toBe('Body text'.length);
+  });
+
   it('commits edited block source on blur', () => {
     const onChange = vi.fn();
     render(<MarkdownVisualEditor value="# Title" onChange={onChange} />);
@@ -30,6 +40,37 @@ describe('MarkdownVisualEditor', () => {
     fireEvent.change(textarea, {target: {value: '## Changed'}});
     fireEvent.blur(textarea);
     expect(onChange).toHaveBeenCalledWith('## Changed');
+  });
+
+  it('reports every keystroke so the page knows about unsaved text', () => {
+    const onChange = vi.fn();
+    const {rerender} = render(
+      <MarkdownVisualEditor value={'# Title\n\nBody'} onChange={onChange} />
+    );
+    fireEvent.click(screen.getByText('Body'));
+    const textarea = screen.getByRole('textbox', {name: 'wikiEditor.editBlock'});
+    fireEvent.change(textarea, {target: {value: 'Body\n\nmore'}});
+    expect(onChange).toHaveBeenLastCalledWith('# Title\n\nBody\n\nmore');
+
+    // 부모가 새 글을 돌려줘도 고치던 칸은 그대로다(빈 줄로 블록이 갈라지지 않는다).
+    rerender(
+      <MarkdownVisualEditor value={'# Title\n\nBody\n\nmore'} onChange={onChange} />
+    );
+    expect(screen.getByRole('textbox', {name: 'wikiEditor.editBlock'})).toHaveValue(
+      'Body\n\nmore'
+    );
+    fireEvent.blur(screen.getByRole('textbox', {name: 'wikiEditor.editBlock'}));
+    expect(screen.getByText('more')).toBeInTheDocument();
+  });
+
+  it('removes the block when its text is cleared', () => {
+    const onChange = vi.fn();
+    render(<MarkdownVisualEditor value={'# Title\n\nBody'} onChange={onChange} />);
+    fireEvent.click(screen.getByText('Body'));
+    fireEvent.change(screen.getByRole('textbox', {name: 'wikiEditor.editBlock'}), {
+      target: {value: ''},
+    });
+    expect(onChange).toHaveBeenLastCalledWith('# Title');
   });
 
   it('appends a new block from the bottom input', () => {

@@ -104,6 +104,12 @@ export interface MarkdownVisualEditorProps {
   extraSlashCommands?: readonly ExtraSlashCommand[];
 }
 
+/** 고치는 블록. `base` 는 고치기 시작할 때의 글 전체다. */
+interface EditingBlock {
+  index: number;
+  base: string;
+}
+
 /**
  * Notion 풍 비주얼 편집 모드.
  * 문서를 블록 단위로 렌더링하고, 블록을 클릭하면 해당 블록의 Markdown
@@ -121,7 +127,7 @@ export default function MarkdownVisualEditor({
   extraSlashCommands,
 }: MarkdownVisualEditorProps) {
   const {t} = useMarkdownI18n();
-  const [editingIndex, setEditingIndex] = useState<number | null>(null);
+  const [editing, setEditing] = useState<EditingBlock | null>(null);
   const [draft, setDraft] = useState('');
   const [appendText, setAppendText] = useState('');
   const [slashOpensDown, setSlashOpensDown] = useState(false);
@@ -129,8 +135,12 @@ export default function MarkdownVisualEditor({
   const containerRef = useRef<HTMLDivElement>(null);
   const appendRowRef = useRef<HTMLDivElement>(null);
 
-  const lines = value.split('\n');
-  const blocks = parseMarkdown(value);
+  // 고치는 동안에는 시작할 때의 글로 블록을 나눈다. 적는 대로 부모의 글이 바뀌므로, 새 글로 다시 나누면 빈 줄 하나에
+  // 블록이 갈라져 고치던 칸의 번호가 어긋난다.
+  const source = editing ? editing.base : value;
+  const editingIndex = editing?.index ?? null;
+  const lines = source.split('\n');
+  const blocks = parseMarkdown(source);
 
   useEffect(() => {
     if (editingIndex !== null && editRef.current) {
@@ -139,6 +149,14 @@ export default function MarkdownVisualEditor({
       editRef.current.style.height = `${editRef.current.scrollHeight}px`;
     }
   }, [editingIndex, draft]);
+
+  // 브라우저는 글이 이미 든 textarea 에 초점을 주면 커서를 맨 앞에 놓는다. 이어 쓰도록 끝에 둔다.
+  useEffect(() => {
+    const element = editRef.current;
+    if (editingIndex !== null && element) {
+      element.setSelectionRange(element.value.length, element.value.length);
+    }
+  }, [editingIndex]);
 
   const replaceBlock = (index: number, replacement: string | null) => {
     const block = blocks[index];
@@ -163,14 +181,13 @@ export default function MarkdownVisualEditor({
   const startEditing = (index: number) => {
     const block = blocks[index];
     setDraft(lines.slice(block.sourceStart, block.sourceEnd).join('\n'));
-    setEditingIndex(index);
+    setEditing({index, base: value});
   };
 
-  const commitEditing = () => {
-    if (editingIndex !== null) {
-      replaceBlock(editingIndex, draft.trim() === '' ? null : draft);
-    }
-    setEditingIndex(null);
+  // 적는 대로 부모에게 알린다. 칸을 닫을 때만 알리면 저장 단추가 꺼져 있고, 창을 닫을 때 경고도 뜨지 않는다.
+  const changeDraft = (index: number, text: string) => {
+    setDraft(text);
+    replaceBlock(index, text.trim() === '' ? null : text);
   };
 
   const moveBlock = (index: number, delta: -1 | 1) => {
@@ -270,16 +287,16 @@ export default function MarkdownVisualEditor({
                   key={`edit-${index}`}
                   ref={editRef}
                   value={draft}
-                  onChange={event => setDraft(event.target.value)}
-                  onBlur={commitEditing}
+                  onChange={event => changeDraft(index, event.target.value)}
+                  onBlur={() => setEditing(null)}
                   onKeyDown={event => {
                     if (event.key === 'Escape') {
                       event.preventDefault();
-                      commitEditing();
+                      setEditing(null);
                     }
                     if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
                       event.preventDefault();
-                      commitEditing();
+                      setEditing(null);
                     }
                   }}
                   aria-label={t('wikiEditor.editBlock')}
